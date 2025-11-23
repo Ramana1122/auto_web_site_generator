@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel File Generator for AutoSite</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .sample-data { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AutoSite Excel Sample Generator</h1>
+        <p>Click the button below to generate and download sample Excel files for testing the AutoSite Angular application.</p>
+        
+        <div class="sample-data">
+            <h3>Sample Data Preview:</h3>
+            <p><strong>Business Type:</strong> Technology, Restaurant, E-commerce, Portfolio</p>
+            <p><strong>Industries:</strong> Technology, Food & Beverage, Fashion, Creative Services</p>
+            <p><strong>Data Fields:</strong> Company Name, About Us, Services, Contact Info, Website Type, Industry, Color Scheme, Target Audience</p>
+        </div>
+
+        <button onclick="generateExcel()">Download Sample Excel File</button>
+
+        <h3>Instructions:</h3>
+        <ol>
+            <li>Click the button above to download the sample Excel file</li>
+            <li>Open the file to see the sample data structure</li>
+            <li>Modify the data with your own business information</li>
+            <li>Upload the modified file to AutoSite's Upload section</li>
+            <li>Test the AI analysis and website generation features</li>
+        </ol>
+    </div>
+
+    <script>
+        function generateExcel() {
+            // Sample data for different business types
+            const sampleData = [
+                {
+                    "Company Name": "TechSolutions Pro",
+                    "About Us": "We are a leading technology consulting firm specializing in digital transformation and innovative solutions for modern businesses.",
+                    "Services": "Web Development, Mobile App Development, Cloud Solutions, Digital Marketing, Data Analytics",
+                    "Contact Information": "Email: contact@techsolutions.com, Phone: +1-555-0123, Address: 123 Tech Street, Silicon Valley, CA",
+                    "Website Type": "Business",
+                    "Industry": "Technology",
+                    "Color Scheme": "Blue and White",
+                    "Target Audience": "B2B Clients"
+                },
+                {
+                    "Company Name": "Green Garden Restaurant",
+                    "About Us": "Family-owned restaurant serving fresh, organic meals with locally sourced ingredients since 1995.",
+                    "Services": "Fine Dining, Catering Services, Private Events, Takeout, Delivery",
+                    "Contact Information": "Email: info@greengarden.com, Phone: +1-555-0456, Address: 456 Food Avenue, Portland, OR",
+                    "Website Type": "Restaurant",
+                    "Industry": "Food & Beverage",
+                    "Color Scheme": "Green and Brown",
+                    "Target Audience": "Families and Food Lovers"
+                },
+                {
+                    "Company Name": "Style Maven Boutique",
+                    "About Us": "Trendy fashion boutique offering curated collections of contemporary clothing and accessories for modern professionals.",
+                    "Services": "Women's Fashion, Accessories, Personal Styling, Online Shopping, Gift Cards",
+                    "Contact Information": "Email: hello@stylemaven.com, Phone: +1-555-0789, Address: 789 Fashion Blvd, New York, NY",
+                    "Website Type": "E-commerce",
+                    "Industry": "Fashion",
+                    "Color Scheme": "Pink and Gold",
+                    "Target Audience": "Professional Women 25-45"
+                },
+                {
+                    "Company Name": "Creative Studios",
+                    "About Us": "Full-service creative agency providing graphic design, branding, and marketing solutions for businesses of all sizes.",
+                    "Services": "Logo Design, Branding, Print Design, Digital Marketing, Photography",
+                    "Contact Information": "Email: create@creativestudios.com, Phone: +1-555-0321, Address: 321 Art Street, Austin, TX",
+                    "Website Type": "Portfolio",
+                    "Industry": "Creative Services",
+                    "Color Scheme": "Purple and Orange",
+                    "Target Audience": "Small to Medium Businesses"
+                }
+            ];
+
+            // Create workbook
+            const workbook = XLSX.utils.book_new();
+            const worksheet = XLSX.utils.json_to_sheet(sampleData);
+
+            // Add worksheet to workbook
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Business Data");
+
+            // Generate Excel file and trigger download
+            XLSX.writeFile(workbook, "autosite_sample_data.xlsx");
+        }
+    </script>
+</body>
+</html>

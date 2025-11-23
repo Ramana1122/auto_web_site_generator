@@ -1,0 +1,382 @@
+<!-- Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h4 class="fw-bold mb-1"><i class="bi bi-file-earmark-spreadsheet me-2 text-success"></i>Excel to Website Generator</h4>
+    <p class="text-muted mb-0 small">Upload Excel data and we'll create the perfect website for you</p>
+  </div>
+  <button class="btn btn-outline-primary btn-sm" routerLink="/dashboard">
+    <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+  </button>
+</div>
+
+<!-- Upload Steps -->
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="text-center">
+      <div class="bg-primary rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+        <i class="bi bi-upload text-white"></i>
+      </div>
+      <h6 class="fw-bold">1. Upload Excel</h6>
+      <small class="text-muted">Business data in Excel format</small>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="text-center">
+      <div class="bg-success rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+        <i class="bi bi-cpu text-white"></i>
+      </div>
+      <h6 class="fw-bold">2. AI Analysis</h6>
+      <small class="text-muted">Smart template selection</small>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="text-center">
+      <div class="bg-warning rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+        <i class="bi bi-globe text-white"></i>
+      </div>
+      <h6 class="fw-bold">3. Website Ready</h6>
+      <small class="text-muted">Edit and publish instantly</small>
+    </div>
+  </div>
+</div>
+
+<!-- Main Upload Area -->
+<div class="card border-0 shadow-sm mb-4" *ngIf="!uploadedData || uploadedData.length === 0">
+  <div class="card-body p-5">
+    <div class="upload-zone text-center" 
+         [class.dragover]="isDragOver"
+         (dragover)="onDragOver($event)"
+         (dragleave)="onDragLeave($event)"
+         (drop)="onFileDropped($event)">
+      
+      <i class="bi bi-cloud-upload text-success" style="font-size: 4rem;"></i>
+      <h5 class="mt-3 mb-2">Upload Your Excel File</h5>
+      <p class="text-muted mb-4">Drag and drop or click the button below</p>
+      
+      <div class="d-flex gap-3 justify-content-center mb-4">
+        <span class="badge bg-light text-dark px-3 py-2">
+          <i class="bi bi-file-earmark-excel me-1"></i>.xlsx
+        </span>
+        <span class="badge bg-light text-dark px-3 py-2">
+          <i class="bi bi-file-earmark-spreadsheet me-1"></i>.xls
+        </span>
+        <span class="badge bg-light text-dark px-3 py-2">
+          <i class="bi bi-filetype-csv me-1"></i>.csv
+        </span>
+      </div>
+      
+      <button class="btn btn-success btn-lg" (click)="triggerFileInput()">
+        <i class="bi bi-upload me-2"></i>Choose Excel File
+      </button>
+      <p class="small text-muted mt-2">Maximum file size: 10MB</p>
+    </div>
+    
+    <input #fileInput
+           type="file"
+           style="display: none;"
+           accept=".xlsx,.xls,.csv"
+           (change)="onFileSelected($event)">
+  </div>
+</div>
+
+<!-- Sample Excel Template -->
+<div class="card border-0 shadow-sm mb-4">
+  <div class="card-header bg-light">
+    <h6 class="mb-0"><i class="bi bi-info-circle me-2"></i>Need a Template? Download Our Sample Excel Format</h6>
+  </div>
+  <div class="card-body p-3">
+    <div class="row g-3">
+      <div class="col-md-3">
+        <button class="btn btn-outline-primary btn-sm w-100" (click)="downloadSample('business')">
+          <i class="bi bi-briefcase me-1"></i>Business Template
+        </button>
+      </div>
+      <div class="col-md-3">
+        <button class="btn btn-outline-success btn-sm w-100" (click)="downloadSample('ecommerce')">
+          <i class="bi bi-shop me-1"></i>E-commerce Template
+        </button>
+      </div>
+      <div class="col-md-3">
+        <button class="btn btn-outline-warning btn-sm w-100" (click)="downloadSample('restaurant')">
+          <i class="bi bi-cup-hot me-1"></i>Restaurant Template
+        </button>
+      </div>
+      <div class="col-md-3">
+        <button class="btn btn-outline-info btn-sm w-100" (click)="downloadSample('portfolio')">
+          <i class="bi bi-person-badge me-1"></i>Portfolio Template
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Data Processing Section -->
+<div class="card border-0 shadow-sm mb-4" *ngIf="uploadedData && uploadedData.length > 0 && !generatedWebsite">
+  <div class="card-header bg-success text-white">
+    <h6 class="mb-0"><i class="bi bi-check-circle me-2"></i>File Uploaded Successfully - Processing Data</h6>
+  </div>
+  <div class="card-body">
+    <!-- File Info -->
+    <div class="d-flex align-items-center mb-3 p-3 bg-light rounded">
+      <i class="bi bi-file-earmark-excel text-success fs-3 me-3"></i>
+      <div class="flex-grow-1">
+        <h6 class="mb-1">{{uploadedFileName}}</h6>
+        <small class="text-muted">{{uploadedFileSize}} • {{uploadedData.length}} records found</small>
+      </div>
+      <button class="btn btn-outline-danger btn-sm" (click)="clearUpload()">
+        <i class="bi bi-trash me-1"></i>Remove
+      </button>
+    </div>
+
+    <!-- Data Preview -->
+    <div class="mb-4">
+      <h6>Data Preview:</h6>
+      <div class="table-responsive">
+        <table class="table table-sm table-striped">
+          <thead>
+            <tr>
+              <th *ngFor="let header of dataHeaders">{{header}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of uploadedData.slice(0, 3)">
+              <td *ngFor="let header of dataHeaders">{{row[header]}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <small class="text-muted">Showing first 3 rows of {{uploadedData.length}} total records</small>
+    </div>
+
+    <!-- AI Analysis & Custom Template Creation -->
+    <div class="mb-4">
+      <h6><i class="bi bi-magic me-2"></i>AI Analysis - Creating Custom Template:</h6>
+      <div class="alert alert-info border-0">
+        <div class="row align-items-center">
+          <div class="col-md-2 text-center">
+            <i class="bi bi-cpu-fill text-primary" style="font-size: 3rem;"></i>
+          </div>
+          <div class="col-md-10">
+            <h6 class="alert-heading mb-2">Creating Unique Template for {{uploadedData[0]?.['Company Name'] || 'Your Business'}}</h6>
+            <p class="mb-2">Our AI is analyzing your Excel data to create a completely custom website template just for you!</p>
+            <div class="progress mb-2" style="height: 8px;">
+              <div class="progress-bar bg-success" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <small class="text-muted">✓ Data analyzed • ✓ Industry detected • ✓ Colors selected • ✓ Layout customized</small>
+          </div>
+        </div>
+      </div>
+      
+      <div class="row g-3">
+        <div class="col-md-4" *ngFor="let suggestion of templateSuggestions">
+          <div class="card border-0 h-100" 
+               [class.border-primary]="suggestion.recommended"
+               [class.bg-primary]="suggestion.recommended"
+               [class.text-white]="suggestion.recommended"
+               [class.bg-light]="!suggestion.recommended">
+            <div class="card-body text-center p-3">
+              <i [class]="'bi ' + suggestion.icon + ' fs-1 mb-2'"></i>
+              <h6 class="mb-1">Custom {{suggestion.name}} Style</h6>
+              <small [class.text-light]="suggestion.recommended" 
+                     [class.text-muted]="!suggestion.recommended">
+                {{suggestion.reason}}
+              </small>
+              <div class="mt-2">
+                <span class="badge" 
+                      [class.bg-white]="suggestion.recommended"
+                      [class.text-primary]="suggestion.recommended"
+                      [class.bg-secondary]="!suggestion.recommended">
+                  {{suggestion.confidence}}% Match
+                </span>
+              </div>
+              <div class="mt-2" *ngIf="suggestion.recommended">
+                <span class="badge bg-warning text-dark">
+                  <i class="bi bi-star-fill me-1"></i>Best Match
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Generate Website Button -->
+    <div class="text-center">
+      <div class="btn-group" role="group">
+        <button class="btn btn-success btn-lg px-5 py-3" (click)="generateWebsiteWithRecommended()">
+          <i class="bi bi-magic me-2"></i>Create My Custom Website
+        </button>
+        <button class="btn btn-outline-primary px-4 py-3" (click)="showTemplateChoice = true">
+          <i class="bi bi-palette me-1"></i>Try Different Style
+        </button>
+      </div>
+      <div class="mt-3">
+        <small class="text-muted">
+          <i class="bi bi-shield-check me-1"></i>100% unique design based on your data
+        </small>
+      </div>
+    </div>
+
+    <!-- Manual Template Selection -->
+    <div class="mt-4" *ngIf="showTemplateChoice">
+      <h6>Or choose manually:</h6>
+      <div class="row g-2">
+        <div class="col-6 col-md-3" *ngFor="let template of allTemplates">
+          <button class="btn btn-outline-secondary btn-sm w-100" 
+                  (click)="generateWebsiteWithTemplate(template)">
+            <i [class]="'bi ' + template.icon + ' me-1'"></i>{{template.name}}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Generated Website Preview -->
+<div class="card border-0 shadow-sm mb-4" *ngIf="generatedWebsite">
+  <div class="card-header bg-primary text-white">
+    <div class="d-flex justify-content-between align-items-center">
+      <h6 class="mb-0"><i class="bi bi-check-circle me-2"></i>Website Generated Successfully!</h6>
+      <button class="btn btn-light btn-sm" (click)="regenerateWebsite()">
+        <i class="bi bi-arrow-repeat me-1"></i>Regenerate
+      </button>
+    </div>
+  </div>
+  <div class="card-body">
+    <!-- Website Preview -->
+    <div class="row g-4">
+      <div class="col-md-6">
+        <h6>Website Preview:</h6>
+        <div class="preview-container border rounded p-2">
+          <div class="preview-header bg-light p-2 rounded-top d-flex align-items-center">
+            <div class="preview-dots me-2">
+              <span class="dot bg-danger"></span>
+              <span class="dot bg-warning"></span>
+              <span class="dot bg-success"></span>
+            </div>
+            <small class="text-muted">{{generatedWebsite.title}}</small>
+          </div>
+          <div class="preview-content" [innerHTML]="generatedWebsite.previewHtml"></div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <h6>Website Details:</h6>
+        <div class="list-group list-group-flush">
+          <div class="list-group-item d-flex justify-content-between">
+            <span>Template Used:</span>
+            <span class="fw-bold">{{generatedWebsite.templateName}}</span>
+          </div>
+          <div class="list-group-item d-flex justify-content-between">
+            <span>Records Processed:</span>
+            <span class="fw-bold">{{uploadedData.length}}</span>
+          </div>
+          <div class="list-group-item d-flex justify-content-between">
+            <span>Pages Generated:</span>
+            <span class="fw-bold">{{generatedWebsite.pagesCount}}</span>
+          </div>
+          <div class="list-group-item d-flex justify-content-between">
+            <span>Generated On:</span>
+            <span class="fw-bold">{{generatedWebsite.createdAt | date:'short'}}</span>
+          </div>
+        </div>
+        
+        <!-- Actions -->
+        <div class="d-grid gap-2 mt-3">
+          <button class="btn btn-primary" (click)="openLiveWebsite()">
+            <i class="bi bi-globe me-2"></i>View Live Website
+          </button>
+          <button class="btn btn-success" (click)="editWebsite()">
+            <i class="bi bi-pencil me-2"></i>Edit & Customize
+          </button>
+          <button class="btn btn-outline-info" (click)="downloadWebsite()">
+            <i class="bi bi-download me-2"></i>Download Website Files
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Inline Website Editor -->
+<div class="card border-0 shadow-sm mb-4" *ngIf="showInlineEditor">
+  <div class="card-header bg-warning text-dark">
+    <div class="d-flex justify-content-between align-items-center">
+      <h6 class="mb-0"><i class="bi bi-code-square me-2"></i>Edit Your Website</h6>
+      <div class="btn-group btn-group-sm">
+        <button class="btn btn-success" (click)="saveEditedWebsite()">
+          <i class="bi bi-check-lg me-1"></i>Save
+        </button>
+        <button class="btn btn-info" (click)="previewEditedWebsite()">
+          <i class="bi bi-eye me-1"></i>Preview
+        </button>
+        <button class="btn btn-secondary" (click)="cancelEdit()">
+          <i class="bi bi-x-lg me-1"></i>Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="card-body p-0">
+    <div class="row g-0">
+      <div class="col-lg-6 border-end">
+        <div class="p-3">
+          <h6 class="mb-3">HTML Editor</h6>
+          <textarea class="form-control" 
+                    [(ngModel)]="editableHtml" 
+                    rows="20" 
+                    style="font-family: 'Courier New', monospace; font-size: 12px;"
+                    placeholder="Your website HTML will appear here..."></textarea>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="p-3">
+          <h6 class="mb-3">Live Preview</h6>
+          <div class="border rounded p-2" style="height: 400px; overflow: auto;">
+            <iframe [srcdoc]="editableHtml" 
+                    style="width: 100%; height: 100%; border: none; transform: scale(0.7); transform-origin: top left; width: 142.8%; height: 142.8%;">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Projects -->
+<div class="card border-0 shadow-sm">
+  <div class="card-header">
+    <h6 class="mb-0"><i class="bi bi-clock-history me-2"></i>Recent Projects</h6>
+  </div>
+  <div class="card-body">
+    <div class="row g-3" *ngIf="recentProjects.length > 0; else noProjects">
+      <div class="col-md-6" *ngFor="let project of recentProjects">
+        <div class="card border h-100">
+          <div class="card-body p-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h6 class="mb-0">{{project.name}}</h6>
+              <span class="badge" [ngClass]="'bg-' + project.templateColor">{{project.templateName}}</span>
+            </div>
+            <small class="text-muted d-block mb-2">{{project.recordCount}} records • {{project.createdAt | date:'shortDate'}}</small>
+            <div class="d-flex gap-1">
+              <button class="btn btn-primary btn-sm" (click)="openProject(project)">
+                <i class="bi bi-eye me-1"></i>View
+              </button>
+              <button class="btn btn-outline-primary btn-sm" (click)="editProject(project)">
+                <i class="bi bi-pencil me-1"></i>Edit
+              </button>
+              <button class="btn btn-outline-danger btn-sm" (click)="deleteProject(project)">
+                <i class="bi bi-trash me-1"></i>Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <ng-template #noProjects>
+      <div class="text-center py-4">
+        <i class="bi bi-inbox text-muted" style="font-size: 3rem;"></i>
+        <p class="text-muted mt-2">No projects yet. Upload your first Excel file to get started!</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

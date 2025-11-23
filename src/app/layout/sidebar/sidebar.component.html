@@ -1,0 +1,58 @@
+<nav class="bg-primary sidebar-wrapper" id="sidebar-wrapper">
+  <div class="sidebar-heading border-bottom text-white p-3">
+    <div class="d-flex align-items-center">
+      <div class="bg-white text-primary rounded-3 p-2 me-3">
+        <i class="bi bi-globe2 fs-5"></i>
+      </div>
+      <h5 class="mb-0 fw-bold">AutoSite</h5>
+    </div>
+  </div>
+  
+  <div class="list-group list-group-flush">
+    <a routerLink="/dashboard" 
+       class="list-group-item list-group-item-action border-0 text-white"
+       [class.active]="isActive('dashboard')"
+       style="background: transparent;">
+      <i class="bi bi-house me-3"></i>Dashboard
+    </a>
+    
+    <a routerLink="/upload" 
+       class="list-group-item list-group-item-action border-0 text-white"
+       [class.active]="isActive('upload')"
+       style="background: transparent;">
+      <i class="bi bi-upload me-3"></i>Upload Data
+    </a>
+    
+    <a routerLink="/sites" 
+       class="list-group-item list-group-item-action border-0 text-white"
+       [class.active]="isActive('sites')"
+       style="background: transparent;">
+      <i class="bi bi-globe me-3"></i>My Websites
+    </a>
+    
+    <a routerLink="/templates" 
+       class="list-group-item list-group-item-action border-0 text-white"
+       [class.active]="isActive('templates')"
+       style="background: transparent;">
+      <i class="bi bi-palette me-3"></i>Templates
+    </a>
+    
+    <a routerLink="/analytics" 
+       class="list-group-item list-group-item-action border-0 text-white"
+       [class.active]="isActive('analytics')"
+       style="background: transparent;">
+      <i class="bi bi-bar-chart me-3"></i>Analytics
+    </a>
+    
+    <a routerLink="/settings" 
+       class="list-group-item list-group-item-action border-0 text-white"
+       [class.active]="isActive('settings')"
+       style="background: transparent;">
+      <i class="bi bi-gear me-3"></i>Settings
+    </a>
+  </div>
+  
+  <div class="position-absolute bottom-0 start-0 w-100 p-3">
+    <small class="text-white-50">v0.1 MVP</small>
+  </div>
+</nav>

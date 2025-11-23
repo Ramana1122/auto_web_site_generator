@@ -1,0 +1,31 @@
+<div class="d-flex" id="wrapper">
+  <!-- Mobile Menu Toggle -->
+  <button class="btn btn-primary d-md-none position-fixed" 
+          style="top: 10px; left: 10px; z-index: 1050;"
+          type="button" 
+          (click)="toggleSidebar()"
+          aria-label="Toggle navigation">
+    <i class="bi bi-list"></i>
+  </button>
+
+  <!-- Sidebar with mobile overlay -->
+  <div class="sidebar-container" [class.sidebar-open]="sidebarOpen">
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop d-md-none" 
+         [class.show]="sidebarOpen" 
+         (click)="toggleSidebar()"></div>
+    
+    <!-- Sidebar -->
+    <div class="sidebar" [class.sidebar-mobile-open]="sidebarOpen">
+      <app-sidebar (menuClick)="closeSidebar()"></app-sidebar>
+    </div>
+  </div>
+  
+  <!-- Main Content -->
+  <div class="flex-fill main-content" id="page-content-wrapper">
+    <app-topbar></app-topbar>
+    <div class="container-fluid px-2 px-md-4 py-3">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

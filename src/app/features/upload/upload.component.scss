@@ -1,0 +1,89 @@
+﻿:host {
+  display: block;
+  height: calc(100vh - 120px);
+  overflow: auto;
+  padding: 1rem;
+}
+
+.upload-zone {
+  border: 2px dashed #ccc;
+  border-radius: 12px;
+  padding: 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #fafafa;
+}
+
+.upload-zone:hover,
+.upload-zone.dragover {
+  border-color: #28a745;
+  background: #f8fff8;
+  transform: scale(1.02);
+}
+
+.preview-container {
+  background: #f8f9fa;
+  max-height: 400px;
+  overflow: hidden;
+}
+
+.preview-header {
+  border-bottom: 1px solid #dee2e6;
+}
+
+.preview-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.preview-content {
+  transform: scale(0.4);
+  transform-origin: top left;
+  width: 250%;
+  height: 300px;
+  overflow: hidden;
+}
+
+.setting-item {
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.setting-item:hover {
+  background-color: rgba(0,0,0,0.03);
+}
+
+.table-responsive {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+}
+
+.card {
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12) !important;
+}
+
+.badge {
+  font-size: 0.75rem;
+}
+
+.btn-group .btn {
+  border-radius: 6px;
+}
+
+.btn-group .btn:first-child {
+  margin-right: 8px;
+}

@@ -1,0 +1,87 @@
+<!-- Compact Header -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="fw-bold mb-0">Analytics</h4>
+  <select class="form-select" style="width: auto;">
+    <option>Last 30 days</option>
+    <option>Last 7 days</option>
+  </select>
+</div>
+
+<!-- Compact Metrics -->
+<div class="row g-2 mb-3">
+  <div class="col-3">
+    <div class="card border-0 bg-primary text-white">
+      <div class="card-body p-3 text-center">
+        <div class="fw-bold">{{ totalSites }}</div>
+        <small>Sites</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-3">
+    <div class="card border-0 bg-success text-white">
+      <div class="card-body p-3 text-center">
+        <div class="fw-bold">{{ totalViews | number }}</div>
+        <small>Views</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-3">
+    <div class="card border-0 bg-warning text-white">
+      <div class="card-body p-3 text-center">
+        <div class="fw-bold">{{ totalUploads }}</div>
+        <small>Files</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-3">
+    <div class="card border-0 bg-info text-white">
+      <div class="card-body p-3 text-center">
+        <div class="fw-bold">{{ activeSites }}</div>
+        <small>Active</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Simple Analytics -->
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-3">
+        <h6 class="fw-bold mb-2">Top Sites</h6>
+        <div class="d-flex justify-content-between small mb-1">
+          <span>Business Portfolio</span>
+          <span class="text-success">2,845 views</span>
+        </div>
+        <div class="d-flex justify-content-between small mb-1">
+          <span>Product Catalog</span>
+          <span class="text-success">1,932 views</span>
+        </div>
+        <div class="d-flex justify-content-between small">
+          <span>Restaurant Menu</span>
+          <span class="text-success">1,567 views</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-3">
+        <h6 class="fw-bold mb-2">Recent Activity</h6>
+        <div class="small mb-1">
+          <i class="bi bi-upload text-primary me-1"></i>
+          New file uploaded - 2 hours ago
+        </div>
+        <div class="small mb-1">
+          <i class="bi bi-globe text-success me-1"></i>
+          Site published - 1 day ago
+        </div>
+        <div class="small">
+          <i class="bi bi-eye text-info me-1"></i>
+          Traffic spike detected - 2 days ago
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

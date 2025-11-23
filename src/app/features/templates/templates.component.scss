@@ -1,0 +1,52 @@
+﻿:host {
+  display: block;
+  height: calc(100vh - 120px);
+  overflow: auto;
+  padding: 1rem;
+}
+
+.template-card {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.template-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+}
+
+.preview-frame {
+  height: 400px;
+  overflow-y: auto;
+  border: 1px solid #dee2e6;
+  background: white;
+  transform: scale(0.8);
+  transform-origin: top left;
+  width: 125%;
+}
+
+.preview-frame-small {
+  height: 200px;
+  overflow: hidden;
+  border: 1px solid #dee2e6;
+  background: white;
+  transform: scale(0.4);
+  transform-origin: top left;
+  width: 250%;
+}
+
+.code-editor {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  resize: none;
+}
+
+.code-editor:focus {
+  box-shadow: none;
+  border: none;
+}
+
+.card-header h6 {
+  font-size: 14px;
+}
